@@ -72,6 +72,10 @@
     EDITOR = "nvim";
   };
 
+  home.file.".pi/agent/extensions/pretty-codemode.ts".text =
+    builtins.replaceStrings [ "@jsBeautify@" ] [ "${pkgs.js-beautify}/lib/node_modules/js-beautify" ]
+      (builtins.readFile (paths.config + "/pi/pretty-codemode.ts"));
+
   home.file.".vimrc".source = paths.config + "/vim/vimrc";
 
   xdg.configFile.clangd.source = paths.config + "/clangd";
