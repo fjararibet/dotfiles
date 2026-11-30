@@ -62,25 +62,25 @@
       };
       "qa2-cacapp" = {
         HostName = "3.136.4.245";
-        User = "root";
+        User = "ubuntu";
         IdentityFile = "~/.ssh/rutasur.pem";
         IdentitiesOnly = true;
       };
       "qa2-cacdb" = {
         HostName = "18.223.148.47";
-        User = "root";
+        User = "ubuntu";
         IdentityFile = "~/.ssh/rutasur.pem";
         IdentitiesOnly = true;
       };
       "qa2-crmfe" = {
         HostName = "3.17.122.214";
-        User = "root";
+        User = "ubuntu";
         IdentityFile = "~/.ssh/bocrm.pem";
         IdentitiesOnly = true;
       };
       "bo-cacsv-qa" = {
         HostName = "13.58.8.95";
-        User = "root";
+        User = "ubuntu";
         IdentityFile = "~/.ssh/bosv.pem";
         IdentitiesOnly = true;
       };
