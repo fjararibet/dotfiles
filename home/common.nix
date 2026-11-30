@@ -72,6 +72,16 @@
     EDITOR = "nvim";
   };
 
+  # Keep Pi's settings writable; only enforce codemode in the tool selection.
+  home.activation.enablePiCodemode = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run ${lib.getExe (pkgs.writeShellApplication {
+      name = "enable-pi-codemode";
+      runtimeInputs = [ pkgs.coreutils pkgs.jq ];
+      text = builtins.readFile (paths.config + "/pi/enable-codemode.sh");
+    })}
+  '';
+
+  home.file.".pi/agent/AGENTS.md".source = paths.config + "/pi/AGENTS.md";
   home.file.".pi/agent/extensions/pretty-codemode.ts".text =
     builtins.replaceStrings [ "@jsBeautify@" ] [ "${pkgs.js-beautify}/lib/node_modules/js-beautify" ]
       (builtins.readFile (paths.config + "/pi/pretty-codemode.ts"));
