@@ -1,0 +1,8 @@
+{
+  "name": "pi-web-access-nix",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "pi-web-access": "0.48.0"
+  }
+}

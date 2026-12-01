@@ -4,6 +4,24 @@ let
   piAgentDir = "${config.xdg.configHome}/pi";
 in
 
+let
+  piWebAccess = pkgs.buildNpmPackage {
+    pname = "pi-web-access";
+    version = (builtins.fromJSON (builtins.readFile (paths.config + "/pi/web-access/package.json"))).dependencies.pi-web-access;
+    src = paths.config + "/pi/web-access";
+    nodejs = pkgs.nodejs_24;
+    npmDepsHash = "sha256-MxZni2Ksmaf4E/F9XFBid+TZrdCIjWO4UpeneBxIvT4=";
+    npmFlags = [ "--legacy-peer-deps" "--ignore-scripts" ];
+    dontNpmBuild = true;
+
+    installPhase = ''
+      runHook preInstall
+      mkdir -p "$out/lib"
+      cp -R node_modules "$out/lib/"
+      runHook postInstall
+    '';
+  };
+in
 {
   imports = [ (paths.home + "/neovim.nix") ];
 

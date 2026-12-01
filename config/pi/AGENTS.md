@@ -2,4 +2,8 @@
 
 Use the native `read` and `edit` tools directly to inspect files and make targeted changes. For everything else, use `codemode`.
 
-Compose multi-step work in codemode JavaScript, not Bash. `await` dependent calls, batch independent calls with `Promise.allSettled`, and handle branching, iteration, filtering, and formatting in JavaScript. When you need a shell command, call `tools.bash` for that one operation and use its result in JavaScript rather than building a shell pipeline or script.
+Use `tools.bash` for each shell or CLI operation. Keep shell pipelines scoped to a single operation, and use JavaScript to combine results across operations.
+
+For ad hoc parsing, filtering, sorting, and aggregation, use JavaScript directly in codemode; don’t delegate that work to Python or another interpreter through `tools.bash` unless the task requires it.
+
+Use direct tool calls as a fallback for operations that require them.
