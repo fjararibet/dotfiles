@@ -7,7 +7,6 @@
     awscli2
     spotify
     obsidian
-    betterdisplay
     unstable.paseo-desktop
     unstable.zapfast
   ];
