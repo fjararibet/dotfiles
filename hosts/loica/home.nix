@@ -6,6 +6,7 @@
   home.packages = with pkgs; [
     awscli2
     spotify
+    bruno
     obsidian
     unstable.paseo-desktop
     unstable.zapfast
