@@ -130,6 +130,11 @@
         IdentityFile = "~/.ssh/id_ed25519";
         User = "fjara";
       };
+      "datamart" = {
+        HostName = "18.225.101.87";
+        IdentityFile = "~/.ssh/datamart.pem";
+        User = "ubuntu";
+      };
     };
   };
 }
