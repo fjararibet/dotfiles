@@ -1,17 +1,9 @@
 { inputs, pkgs, paths, ... }:
 
-let
-  nvimPkgs = import inputs.nixpkgs-neovim {
-    inherit (pkgs.stdenv.hostPlatform) system;
-    config.allowUnfree = true;
-  };
-
-in
 {
   programs.neovim = {
     enable = true;
-    package = nvimPkgs.neovim-unwrapped;
-    plugins = with nvimPkgs.vimPlugins; [
+    plugins = with pkgs.vimPlugins; [
       vim-sleuth
       which-key-nvim
       vim-python-pep8-indent

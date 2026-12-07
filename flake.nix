@@ -1,7 +1,6 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-neovim.url = "github:NixOS/nixpkgs/fd1462031fdee08f65fd0b4c6b64e22239a77870";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
 
