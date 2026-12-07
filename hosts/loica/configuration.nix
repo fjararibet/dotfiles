@@ -33,6 +33,7 @@
     };
     onActivation.cleanup = "zap";
   };
+  services.tailscale.enable = true;
 
   nix.gc = {
     automatic = true;

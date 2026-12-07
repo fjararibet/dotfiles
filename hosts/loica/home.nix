@@ -8,6 +8,7 @@
     spotify
     bruno
     obsidian
+    cloudflared
     unstable.paseo-desktop
     unstable.zapfast
   ];
@@ -133,6 +134,11 @@
       "datamart" = {
         HostName = "18.225.101.87";
         IdentityFile = "~/.ssh/datamart.pem";
+        User = "ubuntu";
+      };
+      "superset-qa" = {
+        HostName = "superset-qa.globe.cl";
+        IdentityFile = "~/.ssh/id_ed25519";
         User = "ubuntu";
       };
     };
