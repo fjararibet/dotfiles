@@ -81,6 +81,7 @@ in {
     cloudflared
     zapzapWayland
     r2modman
+    unstable.discord
     unstable.osu-lazer-bin
     unstable.google-cloud-sdk
     unstable.paseo
