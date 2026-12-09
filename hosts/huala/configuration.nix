@@ -28,7 +28,6 @@ in
 
   # Keep routine boot messages hidden while still showing failures.
   boot.consoleLogLevel = 3;
-  boot.initrd.verbose = false;
   boot.kernelParams = [
     "quiet"
     "udev.log_level=3"

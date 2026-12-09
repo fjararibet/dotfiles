@@ -42,5 +42,5 @@
   };
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  system.stateVersion = 6;
+  system.stateVersion = 7;
 }

@@ -34,11 +34,6 @@
 
   xdg.configFile."rex/init.lua".source = paths.config + "/rex/init.lua";
 
-  programs.fzf = {
-    enable = true;
-    enableZshIntegration = true;
-  };
-
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;

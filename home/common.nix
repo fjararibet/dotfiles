@@ -26,9 +26,9 @@ in
   imports = [ (paths.home + "/neovim.nix") ];
 
   home.username = "fjara";
-  home.homeDirectory = if pkgs.stdenv.isDarwin then "/Users/fjara" else "/home/fjara";
+  home.homeDirectory = if pkgs.stdenv.hostPlatform.isDarwin then "/Users/fjara" else "/home/fjara";
   programs.home-manager.enable = true;
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
   home.packages = with pkgs; [
     uv
     jq
@@ -51,7 +51,7 @@ in
     unstable.github-cli
     unstable.claude-code
     unstable.pi-coding-agent
-  ] ++ lib.optionals pkgs.stdenv.isLinux [ pkgs.wl-clipboard ];
+  ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.wl-clipboard ];
   programs.zsh = {
     enable = true;
     envExtra = ''
