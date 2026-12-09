@@ -78,6 +78,8 @@
         };
     in
     {
+      homeModules.neovim = ./config/nvim;
+
       darwinConfigurations.loica = mkHost {
         hostname = "loica";
         system = "aarch64-darwin";

@@ -23,7 +23,7 @@ let
   };
 in
 {
-  imports = [ (paths.home + "/neovim.nix") ];
+  imports = [ (paths.config + "/nvim") ];
 
   home.username = "fjara";
   home.homeDirectory = if pkgs.stdenv.hostPlatform.isDarwin then "/Users/fjara" else "/home/fjara";

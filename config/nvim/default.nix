@@ -1,4 +1,4 @@
-{ inputs, pkgs, paths, ... }:
+{ pkgs, ... }:
 
 {
   programs.neovim = {
@@ -27,8 +27,8 @@
       nvim-treesitter.withAllGrammars
       nvim-treesitter-textobjects
     ];
-    extraWrapperArgs = [ "--set" "NVIM_NIXPKGS_SOURCE" "${inputs.nixpkgs.outPath}" ];
-    initLua = builtins.readFile (paths.config + "/nvim/init.lua");
+    extraWrapperArgs = [ "--set" "NVIM_NIXPKGS_SOURCE" "${pkgs.path}" ];
+    initLua = builtins.readFile ./init.lua;
   };
 
   home.packages = [ pkgs.go pkgs.gopls pkgs.nixd pkgs.tree-sitter pkgs.typescript-language-server pkgs.vscode-langservers-extracted ];
@@ -37,8 +37,8 @@
     "nvim/lua".force = true;
     "nvim/plugin".force = true;
     "nvim/after".force = true;
-    "nvim/lua".source = paths.config + "/nvim/lua";
-    "nvim/plugin".source = paths.config + "/nvim/plugin";
-    "nvim/after".source = paths.config + "/nvim/after";
+    "nvim/lua".source = ./lua;
+    "nvim/plugin".source = ./plugin;
+    "nvim/after".source = ./after;
   };
 }
