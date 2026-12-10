@@ -136,6 +136,16 @@
         IdentityFile = "~/.ssh/id_ed25519";
         User = "ubuntu";
       };
+      "ocrmetro" = {
+        HostName = "3.14.125.3";
+        IdentityFile = "~/.ssh/ocrmetro.pem";
+        User = "ubuntu";
+      };
+      "ocrmetro-dev" = {
+        HostName = "3.141.243.141";
+        IdentityFile = "~/.ssh/ocrmetro.pem";
+        User = "ubuntu";
+      };
     };
   };
 }
