@@ -86,5 +86,6 @@ in {
     unstable.google-cloud-sdk
     unstable.paseo
     unstable.paseo-desktop
+    unstable.kavita
   ];
 }
