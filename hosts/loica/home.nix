@@ -86,6 +86,12 @@
         IdentityFile = "~/.ssh/orcendev.pem";
         IdentitiesOnly = true;
       };
+      "orcen-be-dev" = {
+        HostName = "18.213.211.32";
+        User = "ubuntu";
+        IdentityFile = "~/.ssh/orcendev.pem";
+        IdentitiesOnly = true;
+      };
       "srv-cac-app" = {
         HostName = "172.16.48.231";
         IdentityFile = "~/.ssh/id_ed25519";
