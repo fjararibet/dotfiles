@@ -15,7 +15,6 @@
     // "bluetooth",
     "tray",
     "pulseaudio",
-    "backlight",
     "battery",
     "custom/power",
   ],
@@ -122,12 +121,6 @@
     "tooltip": false,
     "interval": 1600,
     "exec": "$HOME/.config/waybar/scripts/uptime.sh"
-  },
-
-  "backlight": {
-        "format": "{icon}  {percent}%",
-        "format-icons": ["","󰃜", "󰃛", "󰃞","󰃝","󰃟","󰃠"],
-        "tooltip": false
   },
 
   "pulseaudio": {

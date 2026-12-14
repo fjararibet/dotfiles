@@ -13,6 +13,21 @@
 
   boot.zfs.extraPools = [ "zpool" ];
 
+  # Native ZFS datasets: zpool/kavita and zpool/kavita/library.
+  services.kavita = {
+    enable = true;
+    dataDir = "/zpool/kavita/data";
+    credentials.token_key = "/zpool/kavita/token-key";
+  };
+
+  systemd.services.kavita = {
+    after = [ "zfs-mount.service" ];
+    unitConfig.ConditionPathIsMountPoint = [ "/zpool/kavita" "/zpool/kavita/library" ];
+  };
+  systemd.tmpfiles.rules = [
+    "d /zpool/kavita/library 2750 fjara kavita - -"
+  ];
+
   # Dedicated SSD for the Nix store.
   fileSystems."/nix" = {
     device = "/dev/disk/by-uuid/a6bcfaa1-c130-4d4f-9a0d-a6329f4f87ba";
