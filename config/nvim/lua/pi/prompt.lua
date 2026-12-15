@@ -1,15 +1,18 @@
-return function(title, initial, accept)
+local ui = require('pi.ui')
+
+return function(title, initial, accept, context)
   local buf = vim.api.nvim_create_buf(false, true)
   vim.bo[buf].bufhidden = 'wipe'
   vim.api.nvim_buf_set_lines(buf, 0, -1, false, vim.split(initial or '', '\n'))
-  local width = math.min(76, vim.o.columns - 4)
-  local win = vim.api.nvim_open_win(buf, true, {
-    relative = 'editor', style = 'minimal', border = 'rounded',
-    width = width, height = 4, row = math.max(0, math.floor((vim.o.lines - 6) / 2)),
-    col = math.floor((vim.o.columns - width) / 2),
-    title = ' ' .. title .. ' ', footer = ' Enter: accept · Ctrl-J: newline · Esc: cancel ',
+  if context then
+    title = title .. ' · ' .. context.label
+    ui.bind_preview(buf, context)
+  end
+  local win, status = ui.open(buf, 'prompt', title)
+  status((context and 'Tab: preview · ' or '') .. 'Enter: accept · Ctrl-J: newline · Esc: cancel')
+  vim.api.nvim_buf_set_extmark(buf, vim.api.nvim_create_namespace('pi-prompt'), 0, 0, {
+    virt_text = { { '> ', 'Identifier' } }, virt_text_pos = 'inline', right_gravity = false,
   })
-  vim.wo[win].wrap = true
   local function close()
     vim.cmd.stopinsert()
     vim.api.nvim_win_close(win, true)

@@ -16,7 +16,7 @@ end
 
 local function peers(callback)
   local here = vim.env.REX_BLOCK
-  run({ 'rex', 'block', 'ls', '--json' }, nil, function(err, data)
+  run({ 'rex', 'block', 'ls', '-s', here, '--json' }, nil, function(err, data)
     if err then return callback(err) end
     local blocks = data.blocks or {}
     local window
@@ -24,14 +24,16 @@ local function peers(callback)
       if block.block_id == here then window = block.window_id end
     end
     if not window then return callback('Neovim pane not found in Rex') end
-    local ids = {}
+    local panes = { same = {}, other = {}, windows = {} }
     for _, block in ipairs(blocks) do
-      if block.window_id == window and block.block_id ~= here
+      if type(block.window_id) == 'string' and block.block_id ~= here
         and block.creator_name == 'com.superlogical.terminal' then
-        table.insert(ids, block.block_id)
+        local group = block.window_id == window and panes.same or panes.other
+        table.insert(group, block.block_id)
+        panes.windows[block.block_id] = block.window_id
       end
     end
-    callback(nil, ids)
+    callback(nil, panes)
   end)
 end
 
@@ -46,10 +48,13 @@ local function inspect(id, callback)
   end)
 end
 
-local function choose(ids, callback)
+local function choose(ids, fallback, callback)
   local candidates, remaining = {}, #ids
   local function finish()
-    if #candidates == 0 then return callback('No Pi running in this Rex window') end
+    if #candidates == 0 then
+      if fallback then return choose(fallback, nil, callback) end
+      return callback('No Pi running in this Rex session')
+    end
     if #candidates == 1 then return callback(nil, candidates[1]) end
     vim.ui.select(candidates, {
       prompt = 'Send to Pi:',
@@ -75,14 +80,14 @@ end
 
 function M.target(done)
   if not vim.env.REX_BLOCK or vim.env.REX_BLOCK == '' then return done('Not running in Rex') end
-  peers(function(err, ids)
+  peers(function(err, panes)
     if err then return done(err) end
-    choose(ids, function(problem, target)
+    choose(panes.same, panes.other, function(problem, target)
       if problem or not target then return done(problem) end
       -- The picker could have been open while Pi exited or a pane moved.
       peers(function(list_err, current)
         if list_err then return done(list_err) end
-        if not vim.tbl_contains(current, target.id) then return done('Pi pane moved or closed') end
+        if current.windows[target.id] ~= panes.windows[target.id] then return done('Pi pane moved or closed') end
         inspect(target.id, function(check_err, live)
           if check_err then return done(check_err) end
           if not live or live.pid ~= target.pid then return done('Pi process changed') end
