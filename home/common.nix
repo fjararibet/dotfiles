@@ -98,6 +98,7 @@ in
 
   xdg.configFile."pi/AGENTS.md".source = paths.config + "/pi/AGENTS.md";
   xdg.configFile."pi/skills/socratic-tutor".source = paths.config + "/pi/skills/socratic-tutor";
+  xdg.configFile."pi/extensions/nvim-ask.ts".source = paths.config + "/pi/nvim-ask.ts";
   xdg.configFile."pi/extensions/pretty-codemode.ts".text =
     builtins.replaceStrings [ "@jsBeautify@" ] [ "${pkgs.js-beautify}/lib/node_modules/js-beautify" ]
       (builtins.readFile (paths.config + "/pi/pretty-codemode.ts"));
