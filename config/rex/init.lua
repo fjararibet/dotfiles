@@ -1,3 +1,13 @@
+-- Pi reports both XDG overrides from home/common.nix before the session ID.
+local home = os.getenv("HOME")
+rex.set("resume.trust.pi-xdg", {
+  command = {
+    "pi", "--agent-dir", home .. "/.config/pi",
+    "--session-dir", home .. "/.local/state/pi/sessions",
+    "--session", rex.match.uuid,
+  },
+})
+
 local function ssh_hosts()
   local items, seen = {}, {}
   for line in io.lines(os.getenv("HOME") .. "/.ssh/config") do

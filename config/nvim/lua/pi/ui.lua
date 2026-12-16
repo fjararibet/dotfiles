@@ -20,6 +20,7 @@ local function layout(prompt, source, lines)
   }
 end
 
+-- Open a float and return its window ID and footer setter.
 function M.open(buf, kind, title, on_resize)
   local prompt = kind == 'prompt'
   local source = vim.api.nvim_get_current_win()
@@ -35,6 +36,8 @@ function M.open(buf, kind, title, on_resize)
   vim.wo[win].winhighlight = 'Normal:Normal,NormalNC:Normal,FloatBorder:NonText,FloatTitle:SpecialKey,FloatFooter:NonText'
 
   local resize = vim.api.nvim_create_autocmd('VimResized', {
+    -- Recompute the layout after VimResized handlers finish. Closing the float
+    -- removes the autocmd but doesn't cancel a callback that's already queued.
     callback = vim.schedule_wrap(function()
       if not vim.api.nvim_win_is_valid(win) then return end
       -- Apply the new width before measuring wrapped lines.
