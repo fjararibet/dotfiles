@@ -14,6 +14,11 @@
     fjara ALL=(root) NOPASSWD: /run/current-system/sw/bin/darwin-rebuild switch --flake /Users/fjara/dotfiles\#loica
   '';
 
+  fonts.packages = with pkgs; [
+    commit-mono
+    nerd-fonts.symbols-only
+  ];
+
   programs.zsh.enable = true;
   environment.shells = [ pkgs.zsh ];
 

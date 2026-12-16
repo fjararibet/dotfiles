@@ -1,6 +1,6 @@
 ## Tool use
 
-Use the native `read` and `edit` tools directly to inspect files and make targeted changes. For everything else, use `codemode`.
+Use the native `read`, `write` and `edit` tools directly to inspect files and make targeted changes. For everything else, use `codemode`.
 
 Use `tools.bash` for each shell or CLI operation. Keep shell pipelines scoped to a single operation, and use JavaScript to combine results across operations.
 
