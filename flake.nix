@@ -18,6 +18,10 @@
       url = "file+https://raw.githubusercontent.com/nix-community/home-manager/2f5ab4a8feca1441f3146bec67d7f0f07c3cffee/modules/programs/t3code.nix";
       flake = false;
     };
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     ttyp = {
       url = "github:fjararibet/ttyp";
       inputs.nixpkgs.follows = "nixpkgs";

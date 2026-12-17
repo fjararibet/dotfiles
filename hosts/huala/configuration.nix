@@ -10,6 +10,7 @@ in
   imports =
     [
       ./hardware-configuration.nix
+      inputs.rex.nixosModules.default
       (paths.modules + "/system.nix")
       (paths.modules + "/desktop.nix")
     ];
@@ -43,6 +44,17 @@ in
   };
 
   home-manager.users.progcomp = import ./progcomp-home.nix;
+
+  # Rex authenticates local socket clients by numeric UID.
+  users.users.fjara.uid = 1001;
+  services.rex.loginServer = {
+    enable = true;
+    accounts.fjara.principals = [ "peer:${toString config.users.users.fjara.uid}" ];
+    socketActivation = true;
+  };
+
+  systemd.sockets.rex-login-server.socketConfig.SocketUser = "fjara";
+  home-manager.users.fjara.home.sessionVariables.REX_SERVER = "unix:///run/rex/login-server.sock";
 
   programs.steam = {
     enable = true;
