@@ -3,6 +3,7 @@
 {
   nixpkgs.hostPlatform = "aarch64-darwin";
 
+  nix.linux-builder.enable = true;
   networking.hostName = "loica";
   networking.localHostName = "loica";
   networking.computerName = "loica";

@@ -7,3 +7,12 @@ Use `tools.bash` for each shell or CLI operation. Keep shell pipelines scoped to
 For ad hoc parsing, filtering, sorting, and aggregation, use JavaScript directly in codemode; don’t delegate that work to Python or another interpreter through `tools.bash` unless the task requires it.
 
 Use direct tool calls as a fallback for operations that require them.
+
+
+## Documentation
+
+Do not write comments nor docs unless specifically asked to.
+
+## Testing
+
+Do not write tests to the repository. Testing can be done in temporary files.

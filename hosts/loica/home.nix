@@ -21,7 +21,8 @@
         url = "https://github.com/ajmasia/macos-us-altgr-intl/archive/refs/tags/v0.2.2.tar.gz";
         sha256 = "0xmvq1a2plarif00qz61blpcjdv0slqxv9x1cz56irhryb4f5adi";
       };
-    in
+       
+    in /* bash */
     ''
       layout_dir="$HOME/Library/Keyboard Layouts"
       layout_bundle="$layout_dir/US AltGr Intl No Dead Keys.bundle"
@@ -152,6 +153,11 @@
       "ocrmetro-dev" = {
         HostName = "3.141.243.141";
         IdentityFile = "~/.ssh/ocrmetro.pem";
+        User = "ubuntu";
+      };
+      "orcen-pr-concil" = {
+        HostName = "13.57.143.208";
+        IdentityFile = "~/.ssh/automatiza.pem";
         User = "ubuntu";
       };
     };
