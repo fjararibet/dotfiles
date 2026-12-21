@@ -10,6 +10,7 @@
     bruno
     obsidian
     cloudflared
+    dbeaver-bin
     unstable.paseo-desktop
     unstable.zapfast
   ];
