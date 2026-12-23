@@ -16,6 +16,7 @@
       kanagawa-nvim
       oil-nvim
       nvim-web-devicons
+      render-markdown-nvim
       gitsigns-nvim
       diffview-nvim
       telescope-nvim

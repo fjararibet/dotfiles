@@ -31,10 +31,13 @@
   homebrew = {
     enable = true;
     casks = [
+      "microsoft-teams"
       "tunnelblick"
     ];
     masApps = {
       Amphetamine = 937984704;
+      "Microsoft Outlook" = 985367838;
+      OneDrive = 823766827;
       "Windows App" = 1295203466;
     };
     onActivation.cleanup = "zap";

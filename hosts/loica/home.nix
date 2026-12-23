@@ -160,6 +160,16 @@
         IdentityFile = "~/.ssh/automatiza.pem";
         User = "ubuntu";
       };
+      "monvpn" = {
+        HostName = "54.85.224.17";
+        IdentityFile = "~/.ssh/monvpn.pem";
+        User = "ubuntu";
+      };
+      "orcen-concil" = {
+        HostName = "13.57.143.208";
+        IdentityFile = "~/.ssh/automatiza.pem";
+        User = "ubuntu";
+      };
     };
   };
 }
