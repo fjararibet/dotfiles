@@ -20,17 +20,41 @@ local function ssh_hosts()
           table.insert(is_ip and addresses or aliases, name)
         end
       end
+      local names = {}
       for _, name in ipairs(#aliases > 0 and aliases or addresses) do
         if not seen[name] then
           seen[name] = true
-          local result, err = rex.exec{ "/usr/bin/ssh", "-G", name }
-          if not result or not result.ok then
-            error(err or result.stderr)
-          end
-          local address = ("\n" .. result.stdout):match("\nhostname ([^\r\n]+)")
-          table.insert(items, { id = name, subtitle = address, icon = "server" })
+          table.insert(names, name)
         end
       end
+      if names[1] then
+        table.insert(items, {
+          id = names[1],
+          title = table.concat(names, " · "),
+          icon = "server",
+        })
+      end
+    end
+  end
+
+  local limit = 8
+  for first = 1, #items, limit do
+    local processes = {}
+    local last = math.min(first + limit - 1, #items)
+    for i = first, last do
+      local process, err = rex.exec.start{ "/usr/bin/ssh", "-G", items[i].id }
+      if not process then error(err) end
+      processes[i] = process
+    end
+    for i = first, last do
+      local result, err = processes[i]:wait()
+      if not result or not result.ok then
+        error(err or result.stderr)
+      end
+      local config = "\n" .. result.stdout
+      local user = config:match("\nuser ([^\r\n]+)")
+      local address = config:match("\nhostname ([^\r\n]+)") or items[i].id
+      items[i].subtitle = user and (user .. "@" .. address) or address
     end
   end
   return items
