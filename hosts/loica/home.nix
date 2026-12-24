@@ -145,7 +145,7 @@
         IdentityFile = "~/.ssh/id_ed25519";
         User = "ubuntu";
       };
-      "ocrmetro" = {
+      "ocrmetro sidra" = {
         HostName = "3.14.125.3";
         IdentityFile = "~/.ssh/ocrmetro.pem";
         User = "ubuntu";

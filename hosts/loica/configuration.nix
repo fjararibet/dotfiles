@@ -46,7 +46,7 @@
 
   nix.gc = {
     automatic = true;
-    interval = { Weekday = 1; Hour = 12; Minute = 0; }; # Sunday, local time
+    interval = { Weekday = 1; Hour = 12; Minute = 0; };
     options = "--delete-older-than 7d";
   };
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
